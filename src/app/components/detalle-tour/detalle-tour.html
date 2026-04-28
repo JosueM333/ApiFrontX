@@ -1,0 +1,110 @@
+@if (loading()) {
+  <div class="detail-loading">
+    <div class="detail-spinner"></div>
+    <p>Cargando experiencia...</p>
+  </div>
+} @else if (tour(); as t) {
+  <section class="detail" id="tour-detail">
+    <!-- Back Link -->
+    <div class="detail__nav animate-fade-in">
+      <a routerLink="/" class="detail__back" id="detail-back">
+        ← Volver al catálogo
+      </a>
+    </div>
+
+    <div class="detail__layout">
+      <!-- Image -->
+      <div class="detail__image-wrap animate-slide-left">
+        <img
+          [src]="t.imagenUrl"
+          [alt]="t.nombre"
+          class="detail__image"
+        />
+        @if (t.calificacion) {
+          <span class="detail__rating">★ {{ t.calificacion }}</span>
+        }
+      </div>
+
+      <!-- Content -->
+      <div class="detail__content animate-slide-right">
+        <div class="detail__meta">
+          <span class="detail__location">{{ t.ciudad }}</span>
+          @if (t.duracion) {
+            <span class="detail__duration">{{ t.duracion }}</span>
+          }
+        </div>
+
+        <h1 class="detail__title" id="tour-title">{{ t.nombre }}</h1>
+
+        <p class="detail__desc">{{ t.descripcion }}</p>
+
+        <div class="detail__price-block">
+          <div class="detail__price-row">
+            <span class="detail__price">{{ formatPrice(t.precioBase) }}</span>
+            <span class="detail__price-suffix">/ persona</span>
+          </div>
+        </div>
+
+        <!-- Quantity & Reserve -->
+        <div class="detail__actions">
+          <div class="detail__quantity">
+            <button
+              class="detail__qty-btn"
+              (click)="decrementCantidad()"
+              [disabled]="cantidad() <= 1"
+              id="qty-minus"
+            >
+              −
+            </button>
+            <span class="detail__qty-value">{{ cantidad() }}</span>
+            <button class="detail__qty-btn" (click)="incrementCantidad()" id="qty-plus">
+              +
+            </button>
+          </div>
+
+          <div class="detail__total">
+            <span class="detail__total-label">Total</span>
+            <span class="detail__total-value">{{ totalPrice }}</span>
+          </div>
+        </div>
+
+        <button
+          class="detail__reserve-btn"
+          (click)="reservar()"
+          [disabled]="reservando()"
+          id="reserve-btn"
+        >
+          @if (reservando()) {
+            Procesando...
+          } @else {
+            Reservar Ahora
+          }
+        </button>
+
+        @if (mensaje(); as msg) {
+          <div
+            class="detail__message"
+            [class.detail__message--success]="msg.tipo === 'success'"
+            [class.detail__message--error]="msg.tipo === 'error'"
+          >
+            {{ msg.texto }}
+          </div>
+        }
+
+        <!-- Neko Arc floating detail -->
+        <div class="detail__neko-wrap">
+          <img
+            src="assets/img/neko5.png"
+            alt="Neko Arc"
+            class="detail__neko neko-mascot neko-float"
+          />
+        </div>
+      </div>
+    </div>
+  </section>
+} @else {
+  <div class="detail-loading">
+    <p>No se encontró la experiencia.</p>
+    <a routerLink="/" class="detail__back">Volver al catálogo</a>
+  </div>
+}

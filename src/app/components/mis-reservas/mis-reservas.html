@@ -1,0 +1,93 @@
+<section class="reservas" id="reservas-section">
+  <div class="reservas__inner">
+    <div class="reservas__header animate-fade-in-up">
+      <span class="reservas__label">Tu Cuenta</span>
+      <h1 class="reservas__title">Historial de Reservas</h1>
+      <p class="reservas__subtitle">
+        Revisa y gestiona todas tus experiencias reservadas.
+      </p>
+    </div>
+
+    @if (loading()) {
+      <div class="reservas__loading">
+        <div class="reservas__spinner"></div>
+        <p>Cargando historial...</p>
+      </div>
+    } @else if (reservas().length === 0) {
+      <div class="reservas__empty animate-fade-in-up">
+        <img
+          src="assets/img/neko3.png"
+          alt="Neko Arc"
+          class="reservas__empty-neko neko-mascot"
+        />
+        <h3>Aún no tienes reservas</h3>
+        <p>Explora nuestro catálogo y reserva tu primera experiencia.</p>
+      </div>
+    } @else {
+      <!-- Desktop Table -->
+      <div class="reservas__table-wrap animate-fade-in-up animation-delay-200">
+        <table class="reservas__table" id="reservas-table">
+          <thead>
+            <tr>
+              <th>Experiencia</th>
+              <th>Fecha Compra</th>
+              <th>Tickets</th>
+              <th>Fecha Tour</th>
+              <th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            @for (reserva of reservas(); track reserva.numeroReserva) {
+              <tr class="reservas__row">
+                <td class="reservas__cell-name">
+                  {{ reserva.nombreAtraccion || 'Tour #' + reserva.numeroReserva }}
+                </td>
+                <td>{{ reserva.fechaCompra | date:'dd MMM yyyy' }}</td>
+                <td>{{ reserva.cantidadTickets }}</td>
+                <td>{{ reserva.fechaHoraTour | date:'dd MMM yyyy HH:mm' }}</td>
+                <td>
+                  <span class="reservas__status" [class]="getEstadoClass(reserva.estado)">
+                    {{ reserva.estado }}
+                  </span>
+                </td>
+              </tr>
+            }
+          </tbody>
+        </table>
+      </div>
+
+      <!-- Mobile Cards -->
+      <div class="reservas__cards">
+        @for (reserva of reservas(); track reserva.numeroReserva; let i = $index) {
+          <div
+            class="reservas__card animate-fade-in-up"
+            [style.animation-delay]="(i * 0.1) + 's'"
+          >
+            <div class="reservas__card-header">
+              <h3 class="reservas__card-name">
+                {{ reserva.nombreAtraccion || 'Tour #' + reserva.numeroReserva }}
+              </h3>
+              <span class="reservas__status" [class]="getEstadoClass(reserva.estado)">
+                {{ reserva.estado }}
+              </span>
+            </div>
+            <div class="reservas__card-details">
+              <div class="reservas__card-row">
+                <span class="reservas__card-label">Fecha Compra</span>
+                <span>{{ reserva.fechaCompra | date:'dd MMM yyyy' }}</span>
+              </div>
+              <div class="reservas__card-row">
+                <span class="reservas__card-label">Tickets</span>
+                <span>{{ reserva.cantidadTickets }}</span>
+              </div>
+              <div class="reservas__card-row">
+                <span class="reservas__card-label">Fecha Tour</span>
+                <span>{{ reserva.fechaHoraTour | date:'dd MMM yyyy HH:mm' }}</span>
+              </div>
+            </div>
+          </div>
+        }
+      </div>
+    }
+  </div>
+</section>

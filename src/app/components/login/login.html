@@ -1,0 +1,98 @@
+<section class="login-page" id="login-section">
+  <div class="login__layout">
+    <!-- Left: Visual -->
+    <div class="login__visual animate-fade-in">
+      <div class="login__visual-content">
+        <img
+          src="assets/img/neko8.png"
+          alt="Neko Arc"
+          class="login__neko neko-mascot"
+        />
+        <h2 class="login__visual-title">Bienvenido<br /><em>de vuelta</em></h2>
+        <p class="login__visual-text">
+          Accede a tu cuenta para gestionar tus experiencias de viaje.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="login__form-wrap animate-slide-right">
+      <div class="login__form-inner">
+        <span class="login__label">Acceso</span>
+        <h1 class="login__title" id="login-title">Iniciar Sesión</h1>
+
+        @if (registradoMensaje(); as msg) {
+          <div class="login__success animate-scale-in" id="login-success">
+            ✓ {{ msg }}
+          </div>
+        }
+
+        @if (error(); as err) {
+          <div class="login__error animate-scale-in" id="login-error">
+            {{ err }}
+          </div>
+        }
+
+        <form [formGroup]="loginForm" (ngSubmit)="onSubmit()" class="login__form" id="login-form">
+          <!-- Email -->
+          <div class="login__field">
+            <label for="login-email" class="login__field-label">Correo Electrónico</label>
+            <input
+              type="email"
+              id="login-email"
+              formControlName="email"
+              class="login__input"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              [class.login__input--error]="emailControl?.touched && emailControl?.invalid"
+            />
+            @if (emailControl?.touched && emailControl?.hasError('required')) {
+              <span class="login__field-error">El correo es obligatorio</span>
+            }
+            @if (emailControl?.touched && emailControl?.hasError('email')) {
+              <span class="login__field-error">Ingresa un correo válido</span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="login__field">
+            <label for="login-password" class="login__field-label">Contraseña</label>
+            <input
+              type="password"
+              id="login-password"
+              formControlName="password"
+              class="login__input"
+              placeholder="••••••••"
+              autocomplete="current-password"
+              [class.login__input--error]="passwordControl?.touched && passwordControl?.invalid"
+            />
+            @if (passwordControl?.touched && passwordControl?.hasError('required')) {
+              <span class="login__field-error">La contraseña es obligatoria</span>
+            }
+            @if (passwordControl?.touched && passwordControl?.hasError('minlength')) {
+              <span class="login__field-error">Mínimo 6 caracteres</span>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="login__submit"
+            [disabled]="loading()"
+            id="login-submit"
+          >
+            @if (loading()) {
+              Ingresando...
+            } @else {
+              Ingresar
+            }
+          </button>
+        </form>
+
+        <p class="login__registro-link">
+          ¿No tienes cuenta?
+          <a routerLink="/registro" id="ir-registro">Regístrate gratis</a>
+        </p>
+      </div>
+    </div>
+  </div>
+</section>

@@ -1,0 +1,82 @@
+<section class="hero" id="hero-section">
+  <div class="hero__inner">
+    <div class="hero__content animate-fade-in-up">
+      <span class="hero__label">Experiencias Exclusivas</span>
+      <h1 class="hero__title">
+        Descubre el mundo<br />
+        <em>como nunca antes</em>
+      </h1>
+      <p class="hero__subtitle">
+        Viajes curados por expertos para quienes buscan lo extraordinario.
+        Cada destino es una historia por vivir.
+      </p>
+    </div>
+    <div class="hero__accent animate-fade-in animation-delay-300">
+      <img
+        src="assets/img/neko2.png"
+        alt="Neko Arc aventurero"
+        class="hero__neko neko-mascot neko-float"
+      />
+    </div>
+  </div>
+</section>
+
+<!-- Catalog Grid -->
+<section class="catalog" id="catalog-section">
+  <div class="catalog__inner">
+    <div class="catalog__header animate-fade-in-up">
+      <span class="catalog__label">Colección Curada</span>
+      <h2 class="catalog__title">Nuestros Destinos</h2>
+    </div>
+
+    @if (loading()) {
+      <div class="catalog__loading">
+        <div class="catalog__spinner"></div>
+        <p>Cargando experiencias...</p>
+      </div>
+    } @else {
+      <div class="catalog__grid">
+        @for (tour of atracciones(); track tour.id; let i = $index) {
+          <article
+            class="card animate-fade-in-up"
+            [style.animation-delay]="(i * 0.1) + 's'"
+            (click)="navigateToTour(tour.id)"
+            [id]="'tour-card-' + tour.id"
+            role="button"
+            tabindex="0"
+            (keyup.enter)="navigateToTour(tour.id)"
+          >
+            <div class="card__image-wrap">
+              <img
+                [src]="tour.imagenUrl"
+                [alt]="tour.nombre"
+                class="card__image"
+                loading="lazy"
+              />
+              <div class="card__overlay">
+                <span class="card__cta">Explorar →</span>
+              </div>
+              @if (tour.calificacion) {
+                <span class="card__rating">★ {{ tour.calificacion }}</span>
+              }
+            </div>
+            <div class="card__body">
+              <div class="card__meta">
+                <span class="card__location">{{ tour.ciudad }}</span>
+                @if (tour.duracion) {
+                  <span class="card__duration">{{ tour.duracion }}</span>
+                }
+              </div>
+              <h3 class="card__title">{{ tour.nombre }}</h3>
+              <p class="card__desc">{{ tour.descripcion }}</p>
+              <div class="card__footer">
+                <span class="card__price">{{ formatPrice(tour.precioBase) }}</span>
+                <span class="card__price-label">por persona</span>
+              </div>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </div>
+</section>

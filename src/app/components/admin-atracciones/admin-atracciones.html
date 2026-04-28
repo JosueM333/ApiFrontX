@@ -1,0 +1,169 @@
+<section class="admin" id="admin-section">
+  <div class="admin__inner">
+    <div class="admin__header animate-fade-in-up">
+      <div class="admin__header-top">
+        <div>
+          <span class="admin__label">Administración</span>
+          <h1 class="admin__title">Crear Atracción</h1>
+          <p class="admin__subtitle">
+            Añade nuevas experiencias al catálogo de Voyageur.
+          </p>
+        </div>
+        <img
+          src="assets/img/neko1.png"
+          alt="Neko Arc Admin"
+          class="admin__neko neko-mascot"
+        />
+      </div>
+    </div>
+
+    @if (mensaje(); as msg) {
+      <div
+        class="admin__message animate-scale-in"
+        [class.admin__message--success]="msg.tipo === 'success'"
+        [class.admin__message--error]="msg.tipo === 'error'"
+        id="admin-message"
+      >
+        {{ msg.texto }}
+      </div>
+    }
+
+    <form
+      [formGroup]="form"
+      (ngSubmit)="onSubmit()"
+      class="admin__form animate-fade-in-up animation-delay-200"
+      id="admin-form"
+    >
+      <div class="admin__form-grid">
+        <!-- Nombre -->
+        <div class="admin__field admin__field--full">
+          <label for="admin-nombre" class="admin__field-label">
+            Nombre de la Experiencia
+          </label>
+          <input
+            type="text"
+            id="admin-nombre"
+            formControlName="nombre"
+            class="admin__input"
+            placeholder="Ej: Santorini Atardecer"
+            [class.admin__input--error]="getControl('nombre')?.touched && getControl('nombre')?.invalid"
+          />
+          @if (getControl('nombre')?.touched && getControl('nombre')?.hasError('required')) {
+            <span class="admin__field-error">El nombre es obligatorio</span>
+          }
+          @if (getControl('nombre')?.touched && getControl('nombre')?.hasError('minlength')) {
+            <span class="admin__field-error">Mínimo 3 caracteres</span>
+          }
+        </div>
+
+        <!-- Descripción -->
+        <div class="admin__field admin__field--full">
+          <label for="admin-descripcion" class="admin__field-label">
+            Descripción
+          </label>
+          <textarea
+            id="admin-descripcion"
+            formControlName="descripcion"
+            class="admin__textarea"
+            placeholder="Describe la experiencia en detalle..."
+            rows="5"
+            [class.admin__input--error]="getControl('descripcion')?.touched && getControl('descripcion')?.invalid"
+          ></textarea>
+          @if (getControl('descripcion')?.touched && getControl('descripcion')?.hasError('required')) {
+            <span class="admin__field-error">La descripción es obligatoria</span>
+          }
+          @if (getControl('descripcion')?.touched && getControl('descripcion')?.hasError('minlength')) {
+            <span class="admin__field-error">Mínimo 10 caracteres</span>
+          }
+        </div>
+
+        <!-- Precio Base -->
+        <div class="admin__field">
+          <label for="admin-precio" class="admin__field-label">
+            Precio Base (USD)
+          </label>
+          <input
+            type="number"
+            id="admin-precio"
+            formControlName="precioBase"
+            class="admin__input"
+            placeholder="0"
+            min="1"
+            [class.admin__input--error]="getControl('precioBase')?.touched && getControl('precioBase')?.invalid"
+          />
+          @if (getControl('precioBase')?.touched && getControl('precioBase')?.hasError('required')) {
+            <span class="admin__field-error">El precio es obligatorio</span>
+          }
+          @if (getControl('precioBase')?.touched && getControl('precioBase')?.hasError('min')) {
+            <span class="admin__field-error">Debe ser mayor a 0</span>
+          }
+        </div>
+
+        <!-- Ciudad -->
+        <div class="admin__field">
+          <label for="admin-ciudad" class="admin__field-label">
+            Ciudad
+          </label>
+          <input
+            type="text"
+            id="admin-ciudad"
+            formControlName="ciudad"
+            class="admin__input"
+            placeholder="Ej: Santorini, Grecia"
+            [class.admin__input--error]="getControl('ciudad')?.touched && getControl('ciudad')?.invalid"
+          />
+          @if (getControl('ciudad')?.touched && getControl('ciudad')?.hasError('required')) {
+            <span class="admin__field-error">La ciudad es obligatoria</span>
+          }
+        </div>
+
+        <!-- Categoría -->
+        <div class="admin__field">
+          <label for="admin-categoria" class="admin__field-label">
+            Categoría
+          </label>
+          <select
+            id="admin-categoria"
+            formControlName="categoriaId"
+            class="admin__select"
+            [class.admin__input--error]="getControl('categoriaId')?.touched && getControl('categoriaId')?.invalid"
+          >
+            <option [ngValue]="null" disabled>Seleccionar categoría</option>
+            @for (cat of categorias(); track cat.id) {
+              <option [value]="cat.id">{{ cat.nombre }}</option>
+            }
+          </select>
+          @if (getControl('categoriaId')?.touched && getControl('categoriaId')?.hasError('required')) {
+            <span class="admin__field-error">Selecciona una categoría</span>
+          }
+        </div>
+
+        <!-- Activo -->
+        <div class="admin__field">
+          <label class="admin__field-label admin__checkbox-label">
+            <input
+              type="checkbox"
+              id="admin-activo"
+              formControlName="activo"
+              class="admin__checkbox"
+            />
+            Atracción activa
+          </label>
+        </div>
+      </div>
+
+      <button
+        type="submit"
+        class="admin__submit"
+        [disabled]="loading()"
+        id="admin-submit"
+      >
+        @if (loading()) {
+          Creando...
+        } @else {
+          Crear Experiencia
+        }
+      </button>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,136 @@
+<nav
+  class="navbar"
+  [class.navbar--scrolled]="isScrolled()"
+  id="main-navigation"
+>
+  <div class="navbar__inner">
+    <!-- Logo + Neko Arc Mascot -->
+    <a routerLink="/" class="navbar__brand" id="nav-logo">
+      <img
+        src="assets/img/neko7.png"
+        alt="Neko Arc Mascot"
+        class="navbar__neko neko-mascot"
+      />
+      <span class="navbar__logo-text">Voyageur</span>
+    </a>
+
+    <!-- Desktop Navigation -->
+    <div class="navbar__links">
+      <a
+        routerLink="/"
+        routerLinkActive="navbar__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar__link"
+        id="nav-home"
+      >
+        Catálogo
+      </a>
+
+      @if (isLoggedIn) {
+        <a
+          routerLink="/mis-reservas"
+          routerLinkActive="navbar__link--active"
+          class="navbar__link"
+          id="nav-reservas"
+        >
+          Mis Reservas
+        </a>
+      }
+
+      @if (isAdmin) {
+        <a
+          routerLink="/admin/atracciones"
+          routerLinkActive="navbar__link--active"
+          class="navbar__link"
+          id="nav-admin"
+        >
+          Admin Panel
+        </a>
+      }
+    </div>
+
+    <!-- Auth Actions -->
+    <div class="navbar__actions">
+      @if (isLoggedIn) {
+        <span class="navbar__user">
+          @if (currentUser$ | async; as user) {
+            {{ user.nombre }}
+          }
+        </span>
+        <button class="navbar__btn navbar__btn--outline" (click)="logout()" id="nav-logout">
+          Cerrar Sesión
+        </button>
+      } @else {
+        <a routerLink="/login" class="navbar__btn navbar__btn--primary" id="nav-login">
+          Iniciar Sesión
+        </a>
+      }
+    </div>
+
+    <!-- Mobile Hamburger -->
+    <button
+      class="navbar__hamburger"
+      (click)="toggleMobileMenu()"
+      [attr.aria-expanded]="isMobileMenuOpen()"
+      aria-label="Menú de navegación"
+      id="nav-hamburger"
+    >
+      <span class="navbar__hamburger-line" [class.open]="isMobileMenuOpen()"></span>
+      <span class="navbar__hamburger-line" [class.open]="isMobileMenuOpen()"></span>
+      <span class="navbar__hamburger-line" [class.open]="isMobileMenuOpen()"></span>
+    </button>
+  </div>
+
+  <!-- Mobile Menu -->
+  @if (isMobileMenuOpen()) {
+    <div class="navbar__mobile-menu animate-fade-in" id="mobile-menu">
+      <a
+        routerLink="/"
+        routerLinkActive="navbar__link--active"
+        [routerLinkActiveOptions]="{ exact: true }"
+        class="navbar__mobile-link"
+        (click)="isMobileMenuOpen.set(false)"
+      >
+        Catálogo
+      </a>
+
+      @if (isLoggedIn) {
+        <a
+          routerLink="/mis-reservas"
+          routerLinkActive="navbar__link--active"
+          class="navbar__mobile-link"
+          (click)="isMobileMenuOpen.set(false)"
+        >
+          Mis Reservas
+        </a>
+      }
+
+      @if (isAdmin) {
+        <a
+          routerLink="/admin/atracciones"
+          routerLinkActive="navbar__link--active"
+          class="navbar__mobile-link"
+          (click)="isMobileMenuOpen.set(false)"
+        >
+          Admin Panel
+        </a>
+      }
+
+      <div class="navbar__mobile-divider"></div>
+
+      @if (isLoggedIn) {
+        <button class="navbar__mobile-link" (click)="logout()">
+          Cerrar Sesión
+        </button>
+      } @else {
+        <a
+          routerLink="/login"
+          class="navbar__mobile-link"
+          (click)="isMobileMenuOpen.set(false)"
+        >
+          Iniciar Sesión
+        </a>
+      }
+    </div>
+  }
+</nav>

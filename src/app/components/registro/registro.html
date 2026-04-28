@@ -1,0 +1,136 @@
+<section class="registro-page" id="registro-section">
+  <div class="registro__layout">
+
+    <!-- Left: Visual -->
+    <div class="registro__visual animate-fade-in">
+      <div class="registro__visual-content">
+        <img
+          src="assets/img/neko8.png"
+          alt="Neko Arc"
+          class="registro__neko neko-mascot"
+        />
+        <h2 class="registro__visual-title">Únete a<br /><em>la aventura</em></h2>
+        <p class="registro__visual-text">
+          Crea tu cuenta gratuita y empieza a explorar experiencias únicas alrededor del mundo.
+        </p>
+      </div>
+    </div>
+
+    <!-- Right: Form -->
+    <div class="registro__form-wrap animate-slide-right">
+      <div class="registro__form-inner">
+        <span class="registro__label">Crear Cuenta</span>
+        <h1 class="registro__title" id="registro-title">Registro</h1>
+
+        @if (error(); as err) {
+          <div class="registro__error animate-scale-in" id="registro-error">
+            {{ err }}
+          </div>
+        }
+
+        <form
+          [formGroup]="registroForm"
+          (ngSubmit)="onSubmit()"
+          class="registro__form"
+          id="registro-form"
+        >
+          <!-- Nombre -->
+          <div class="registro__field">
+            <label for="reg-nombre" class="registro__field-label">Nombre Completo</label>
+            <input
+              type="text"
+              id="reg-nombre"
+              formControlName="nombre"
+              class="registro__input"
+              placeholder="Tu nombre"
+              autocomplete="name"
+              [class.registro__input--error]="nombreControl?.touched && nombreControl?.invalid"
+            />
+            @if (nombreControl?.touched && nombreControl?.hasError('required')) {
+              <span class="registro__field-error">El nombre es obligatorio</span>
+            }
+            @if (nombreControl?.touched && nombreControl?.hasError('minlength')) {
+              <span class="registro__field-error">Mínimo 2 caracteres</span>
+            }
+          </div>
+
+          <!-- Email -->
+          <div class="registro__field">
+            <label for="reg-email" class="registro__field-label">Correo Electrónico</label>
+            <input
+              type="email"
+              id="reg-email"
+              formControlName="email"
+              class="registro__input"
+              placeholder="tu@email.com"
+              autocomplete="email"
+              [class.registro__input--error]="emailControl?.touched && emailControl?.invalid"
+            />
+            @if (emailControl?.touched && emailControl?.hasError('required')) {
+              <span class="registro__field-error">El correo es obligatorio</span>
+            }
+            @if (emailControl?.touched && emailControl?.hasError('email')) {
+              <span class="registro__field-error">Ingresa un correo válido</span>
+            }
+          </div>
+
+          <!-- Password -->
+          <div class="registro__field">
+            <label for="reg-password" class="registro__field-label">Contraseña</label>
+            <input
+              type="password"
+              id="reg-password"
+              formControlName="password"
+              class="registro__input"
+              placeholder="Mínimo 6 caracteres"
+              autocomplete="new-password"
+              [class.registro__input--error]="passwordControl?.touched && passwordControl?.invalid"
+            />
+            @if (passwordControl?.touched && passwordControl?.hasError('required')) {
+              <span class="registro__field-error">La contraseña es obligatoria</span>
+            }
+            @if (passwordControl?.touched && passwordControl?.hasError('minlength')) {
+              <span class="registro__field-error">Mínimo 6 caracteres</span>
+            }
+          </div>
+
+          <!-- Confirmar Password -->
+          <div class="registro__field">
+            <label for="reg-confirmar" class="registro__field-label">Confirmar Contraseña</label>
+            <input
+              type="password"
+              id="reg-confirmar"
+              formControlName="confirmarPassword"
+              class="registro__input"
+              placeholder="Repite tu contraseña"
+              autocomplete="new-password"
+              [class.registro__input--error]="confirmarControl?.touched && (confirmarControl?.invalid || registroForm.hasError('passwordsMismatch'))"
+            />
+            @if (confirmarControl?.touched && registroForm.hasError('passwordsMismatch')) {
+              <span class="registro__field-error">Las contraseñas no coinciden</span>
+            }
+          </div>
+
+          <button
+            type="submit"
+            class="registro__submit"
+            [disabled]="loading()"
+            id="registro-submit"
+          >
+            @if (loading()) {
+              Creando cuenta...
+            } @else {
+              Crear Cuenta
+            }
+          </button>
+        </form>
+
+        <p class="registro__login-link">
+          ¿Ya tienes cuenta?
+          <a routerLink="/login" id="ir-login">Inicia sesión</a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</section>
